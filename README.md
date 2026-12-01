@@ -1,1 +1,1 @@
-# 2.-kindle-board
+# kindle-board
