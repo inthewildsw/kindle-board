@@ -200,7 +200,7 @@
   (function(){
     var now = new Date(new Date().getTime() + 8*3600*1000);
     var wk = ['日','一','二','三','四','五','六'];
-    var s = now.getUTCFullYear() + '年' + (now.getUTCMonth()+1) + '月' + now.getUTCDate() + '日 星期' + wk[now.getUTCDay()] + ' · 上海';
+    var s = now.getUTCFullYear() + '年' + (now.getUTCMonth()+1) + '月' + now.getUTCDate() + '日 星期' + wk[now.getUTCDay()] + ' · 上海 · 刘宅';
     var ds = document.getElementsByClassName('dateline');
     for (var i=0;i<ds.length;i++) ds[i].innerHTML = s;
   })();
