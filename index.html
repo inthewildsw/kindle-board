@@ -28,6 +28,11 @@
   .note { font-size:38px; line-height:1.6; margin-top:26px; }
   table { width:100%; border-collapse:collapse; font-size:42px; }
   td { padding:26px 6px; border-bottom:2px solid #000; }
+  .tight td { padding:8px 6px; }
+  td.im { width:300px; text-align:center; }
+  td.im img { vertical-align:middle; }
+  .diet td { text-align:center; font-size:40px; padding:12px 4px; }
+  .diet tr.v td { font-size:52px; font-weight:bold; border-bottom:none; }
   td.n { text-align:right; white-space:nowrap; }
   .goal { border:4px solid #000; padding:36px 34px; margin-bottom:30px; font-size:52px; }
   .goal b { float:right; font-size:56px; }
@@ -104,27 +109,23 @@
 
   <div class="slide">
     <h1>今日训练 · B 下肢+核心</h1>
-    <table>
-      <tr><td>壶铃高脚杯深蹲 8kg</td><td class="n">2 × 15</td></tr>
-      <tr><td>壶铃罗马尼亚硬拉 8kg</td><td class="n">2 × 12</td></tr>
-      <tr><td>壶铃臀桥</td><td class="n">2 × 15</td></tr>
-      <tr><td>扶墙分腿蹲</td><td class="n">2 × 10 / 侧</td></tr>
-      <tr><td>平板支撑</td><td class="n">3 × 30–45 秒</td></tr>
+    <table class="tight">
+      <tr><td class="im"><img src="img/squat.png" height="110"></td><td>壶铃高脚杯深蹲 8kg</td><td class="n">2 × 15</td></tr>
+      <tr><td class="im"><img src="img/rdl.png" height="110"></td><td>壶铃罗马尼亚硬拉 8kg</td><td class="n">2 × 12</td></tr>
+      <tr><td class="im"><img src="img/bridge.png" height="110"></td><td>壶铃臀桥</td><td class="n">2 × 15</td></tr>
+      <tr><td class="im"><img src="img/split.png" height="110"></td><td>扶墙分腿蹲</td><td class="n">2 × 10 / 侧</td></tr>
+      <tr><td class="im"><img src="img/plank.png" height="110"></td><td>平板支撑</td><td class="n">3 × 30–45 秒</td></tr>
     </table>
-    <div class="note">热身 5 分钟 + 拉伸 5 分钟。适应期 2 组到 12/6，12/7 起升 3 组。本周：周一 A、周二 B、周三休息、周四 A、周五 B、周末有氧 30 分钟。</div>
-  </div>
-
-  <div class="slide">
+    <div class="note">热身 5 分钟 + 拉伸 5 分钟。适应期 2 组到 12/6，12/7 起升 3 组。</div>
     <h1>今日饮食目标</h1>
-    <div class="goal">卡路里 <b>1876 大卡</b></div>
-    <div class="goal">碳水 <b>235 克</b></div>
-    <div class="goal">蛋白质 <b>94 克</b></div>
-    <div class="goal">脂肪 <b>63 克</b></div>
-    <div class="goal">饮水 <b>2500 ml</b></div>
+    <table class="diet">
+      <tr><td>卡路里</td><td>碳水</td><td>蛋白质</td><td>脂肪</td><td>饮水</td></tr>
+      <tr class="v"><td>1876</td><td>235g</td><td>94g</td><td>63g</td><td>2500ml</td></tr>
+    </table>
     <div class="note">今晚：虾仁蛋清炒时蔬（虾仁 200 g＋蛋清 3 个＋豆腐 100 g＋芦笋 200 g＋杂粮饭半碗）。Yuki 术后清淡少盐、不辣不酒。</div>
   </div>
 
-  <div class="dots" id="dots">●○○○○</div>
+  <div class="dots" id="dots">●○○○</div>
 </div>
 <script>
   function pad(n){ return (n<10?'0':'')+n; }
