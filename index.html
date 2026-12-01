@@ -106,8 +106,8 @@
 <script>
   function pad(n){ return (n<10?'0':'')+n; }
   function tick(){
-    var d = new Date();
-    document.getElementById('clock').innerHTML = pad(d.getHours())+':'+pad(d.getMinutes());
+    var d = new Date(new Date().getTime() + 8*3600*1000);
+    document.getElementById('clock').innerHTML = pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());
   }
   tick(); setInterval(tick, 20000);
   var slides = document.getElementsByClassName('slide');
