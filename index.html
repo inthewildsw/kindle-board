@@ -39,7 +39,35 @@
 
   <div class="slide active">
     <div class="date">2026年12月1日 星期二</div>
-    <div class="clock" id="clock">--:--</div>
+    <div style="text-align:center;">
+    <svg width="820" height="820" viewBox="0 0 600 600">
+      <circle cx="300" cy="300" r="285" fill="none" stroke="#000" stroke-width="10"/>
+      <circle cx="300" cy="300" r="255" fill="none" stroke="#000" stroke-width="2"/>
+      <g stroke="#000">
+        <line x1="300" y1="30" x2="300" y2="70" stroke-width="10"/>
+        <line x1="300" y1="530" x2="300" y2="570" stroke-width="10"/>
+        <line x1="30" y1="300" x2="70" y2="300" stroke-width="10"/>
+        <line x1="530" y1="300" x2="570" y2="300" stroke-width="10"/>
+        <line x1="435" y1="66" x2="415" y2="100" stroke-width="6"/>
+        <line x1="534" y1="165" x2="500" y2="185" stroke-width="6"/>
+        <line x1="534" y1="435" x2="500" y2="415" stroke-width="6"/>
+        <line x1="435" y1="534" x2="415" y2="500" stroke-width="6"/>
+        <line x1="165" y1="534" x2="185" y2="500" stroke-width="6"/>
+        <line x1="66" y1="435" x2="100" y2="415" stroke-width="6"/>
+        <line x1="66" y1="165" x2="100" y2="185" stroke-width="6"/>
+        <line x1="165" y1="66" x2="185" y2="100" stroke-width="6"/>
+      </g>
+      <g font-size="64" font-weight="bold" text-anchor="middle">
+        <text x="300" y="140">12</text>
+        <text x="490" y="322">3</text>
+        <text x="300" y="510">6</text>
+        <text x="110" y="322">9</text>
+      </g>
+      <line id="hourHand" x1="300" y1="300" x2="300" y2="150" stroke="#000" stroke-width="16" stroke-linecap="round"/>
+      <line id="minHand" x1="300" y1="300" x2="300" y2="95" stroke="#000" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="300" cy="300" r="18" fill="#000"/>
+    </svg>
+    </div>
     <div class="phase">居家减肥 · 重启第 2 周 · 适应期（2 组）</div>
     <div class="foot">每日看板 · 每 10 秒自动换屏 · 每 30 分钟自动刷新</div>
   </div>
@@ -107,7 +135,9 @@
   function pad(n){ return (n<10?'0':'')+n; }
   function tick(){
     var d = new Date(new Date().getTime() + 8*3600*1000);
-    document.getElementById('clock').innerHTML = pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());
+    var h = d.getUTCHours() % 12, m = d.getUTCMinutes();
+    document.getElementById('hourHand').setAttribute('transform', 'rotate(' + (h*30 + m*0.5) + ' 300 300)');
+    document.getElementById('minHand').setAttribute('transform', 'rotate(' + (m*6) + ' 300 300)');
   }
   tick(); setInterval(tick, 20000);
   var slides = document.getElementsByClassName('slide');
