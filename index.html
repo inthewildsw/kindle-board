@@ -13,6 +13,7 @@
   .slide { position:absolute; left:0; top:0; width:1072px; height:1448px; padding:64px 64px 90px;
     display:none; background:#fff; border:10px double #000; }
   .slide.active { display:block; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:justify; }
+  .slide.first.active { -webkit-box-pack:center; }
   .dots { position:absolute; bottom:26px; left:0; width:1072px; text-align:center; font-size:30px; letter-spacing:14px; }
   h1 { font-size:72px; border-bottom:6px solid #000; padding-bottom:20px; margin-bottom:34px; }
   .date { font-size:62px; margin-top:30px; text-align:center; }
@@ -42,9 +43,9 @@
 <body>
 <div class="board">
 
-  <div class="slide active">
+  <div class="slide first active">
     <div style="text-align:center;">
-    <svg width="700" height="700" viewBox="0 0 600 600">
+    <svg width="840" height="840" viewBox="0 0 600 600">
       <circle cx="300" cy="300" r="285" fill="none" stroke="#000" stroke-width="10"/>
       <circle cx="300" cy="300" r="255" fill="none" stroke="#000" stroke-width="2"/>
       <g stroke="#000">
