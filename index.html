@@ -50,36 +50,18 @@
 
   <div class="slide first active">
     <div style="text-align:center; position:relative; top:240px;">
-    <svg width="840" height="840" viewBox="0 0 600 600">
-      <circle cx="300" cy="300" r="285" fill="none" stroke="#000" stroke-width="10"/>
-      <circle cx="300" cy="300" r="255" fill="none" stroke="#000" stroke-width="2"/>
-      <g stroke="#000">
-        <line x1="300" y1="30" x2="300" y2="70" stroke-width="10"/>
-        <line x1="300" y1="530" x2="300" y2="570" stroke-width="10"/>
-        <line x1="30" y1="300" x2="70" y2="300" stroke-width="10"/>
-        <line x1="530" y1="300" x2="570" y2="300" stroke-width="10"/>
-        <line x1="435" y1="66" x2="415" y2="100" stroke-width="6"/>
-        <line x1="534" y1="165" x2="500" y2="185" stroke-width="6"/>
-        <line x1="534" y1="435" x2="500" y2="415" stroke-width="6"/>
-        <line x1="435" y1="534" x2="415" y2="500" stroke-width="6"/>
-        <line x1="165" y1="534" x2="185" y2="500" stroke-width="6"/>
-        <line x1="66" y1="435" x2="100" y2="415" stroke-width="6"/>
-        <line x1="66" y1="165" x2="100" y2="185" stroke-width="6"/>
-        <line x1="165" y1="66" x2="185" y2="100" stroke-width="6"/>
-      </g>
-      <g font-size="64" font-weight="bold" text-anchor="middle">
-        <text x="300" y="140">12</text>
-        <text x="490" y="322">3</text>
-        <text x="300" y="510">6</text>
-        <text x="110" y="322">9</text>
-      </g>
-      <text id="dateIn" x="300" y="230" font-size="40" text-anchor="middle">12月1日</text>
-      <text id="weekIn" x="300" y="392" font-size="40" text-anchor="middle">星期二</text>
-      <text id="lunarIn" x="300" y="448" font-size="34" text-anchor="middle">农历十月廿三</text>
-      <line id="hourHand" x1="300" y1="300" x2="300" y2="150" stroke="#000" stroke-width="16" stroke-linecap="round"/>
-      <line id="minHand" x1="300" y1="300" x2="300" y2="95" stroke="#000" stroke-width="10" stroke-linecap="round"/>
-      <circle cx="300" cy="300" r="18" fill="#000"/>
-    </svg>
+    <div style="position:relative; width:880px; height:880px; margin:0 auto;">
+      <img src="img/clock-face.png" width="880" height="880">
+      <svg style="position:absolute; left:0; top:0;" width="880" height="880" viewBox="0 0 1000 1000">
+        <circle cx="500" cy="500" r="190" fill="#fff"/>
+        <text id="dateIn" x="500" y="398" font-size="54" text-anchor="middle">12月1日</text>
+        <text id="weekIn" x="500" y="592" font-size="54" text-anchor="middle">星期二</text>
+        <text id="lunarIn" x="500" y="662" font-size="46" text-anchor="middle">农历十月廿三</text>
+        <line id="hourHand" x1="500" y1="500" x2="500" y2="285" stroke="#000" stroke-width="20" stroke-linecap="round"/>
+        <line id="minHand" x1="500" y1="500" x2="500" y2="185" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="500" cy="500" r="24" fill="#000"/>
+      </svg>
+    </div>
     </div>
     <div class="phase">居家减肥 · 重启第 2 周 · 适应期（2 组）</div>
   </div>
@@ -162,8 +144,8 @@
   function tick(){
     var d = new Date(new Date().getTime() + 8*3600*1000);
     var h = d.getUTCHours() % 12, m = d.getUTCMinutes();
-    document.getElementById('hourHand').setAttribute('transform', 'rotate(' + (h*30 + m*0.5) + ' 300 300)');
-    document.getElementById('minHand').setAttribute('transform', 'rotate(' + (m*6) + ' 300 300)');
+    document.getElementById('hourHand').setAttribute('transform', 'rotate(' + (h*30 + m*0.5) + ' 500 500)');
+    document.getElementById('minHand').setAttribute('transform', 'rotate(' + (m*6) + ' 500 500)');
   }
   tick(); setInterval(tick, 20000);
   var slides = document.getElementsByClassName('slide');
