@@ -162,7 +162,30 @@
     </div>
   </div>
 
-  <div class="dots" id="dots">●○○○○</div>
+  <div class="slide compact">
+    <div>
+    <img class="frz" src="img/frieze.png" width="944">
+    <h1>Yuki 早餐 · 加餐</h1>
+    <div class="dateline"></div>
+    </div>
+    <div class="meal">
+      <div class="mh">早餐<span class="mt">偶尔吃 · 二选一</span></div>
+      <div class="dish">牛奶 200 ml · 全麦面包 1 片 · 水煮蛋 1 个</div>
+      <div class="dish">≈ 320 大卡 · 蛋白 17 g</div>
+      <div class="dish">希腊酸奶 150 g · 燕麦 30 g · 猕猴桃 1 个</div>
+      <div class="dish">≈ 300 大卡 · 蛋白 15 g</div>
+    </div>
+    <div class="meal">
+      <div class="mh">下午加餐<span class="mt">偶尔吃 · 二选一</span></div>
+      <div class="dish">苹果 1 个 · 无糖酸奶 100 g</div>
+      <div class="dish">≈ 170 大卡 · 蛋白 5 g</div>
+      <div class="dish">牛奶 200 ml · 坚果 10 g</div>
+      <div class="dish">≈ 190 大卡 · 蛋白 8 g</div>
+    </div>
+    <div class="note inv">吃早餐或加餐的日子，午、晚餐主食相应减量，全天仍守 1471 大卡。</div>
+  </div>
+
+  <div class="dots" id="dots">●○○○○○</div>
 </div>
 <script>
   function pad(n){ return (n<10?'0':'')+n; }
@@ -211,11 +234,13 @@
   })();
   tick(); setInterval(tick, 20000);
   var slides = document.getElementsByClassName('slide');
+  var base = [];
+  for (var j=0;j<slides.length;j++){ base.push(slides[j].className.replace(' active','')); }
   var cur = 0;
   setInterval(function(){
-    slides[cur].className = (cur === 0 ? 'slide first' : 'slide');
+    slides[cur].className = base[cur];
     cur = (cur + 1) % slides.length;
-    slides[cur].className = (cur === 0 ? 'slide first active' : 'slide active');
+    slides[cur].className = base[cur] + ' active';
     var s = '';
     for (var i=0;i<slides.length;i++){ s += (i===cur ? '●' : '○'); }
     document.getElementById('dots').innerHTML = s;
