@@ -151,9 +151,9 @@
   var slides = document.getElementsByClassName('slide');
   var cur = 0;
   setInterval(function(){
-    slides[cur].className = 'slide';
+    slides[cur].className = (cur === 0 ? 'slide first' : 'slide');
     cur = (cur + 1) % slides.length;
-    slides[cur].className = 'slide active';
+    slides[cur].className = (cur === 0 ? 'slide first active' : 'slide active');
     var s = '';
     for (var i=0;i<slides.length;i++){ s += (i===cur ? '●' : '○'); }
     document.getElementById('dots').innerHTML = s;
