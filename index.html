@@ -10,17 +10,18 @@
   html,body { width:1072px; height:1448px; background:#fff; color:#000; overflow:hidden;
     font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif; }
   .board { width:1072px; height:1448px; -webkit-transform:rotate(180deg); transform:rotate(180deg); position:relative; }
-  .slide { position:absolute; left:0; top:0; width:1072px; height:1448px; padding:64px 64px 90px;
+  .slide { position:absolute; left:0; top:0; width:1072px; height:1448px; padding:64px 64px 90px; outline:2px solid #000; outline-offset:-22px;
     display:none; background:#fff; border:10px double #000; }
   .slide.active { display:block; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:justify; }
   .slide.first.active { -webkit-box-pack:center; }
   .dots { position:absolute; bottom:26px; left:0; width:1072px; text-align:center; font-size:30px; letter-spacing:14px; }
   h1 { font-size:72px; text-align:center; letter-spacing:6px; border-top:10px solid #000; border-bottom:3px solid #000; padding:16px 0 18px; margin-bottom:30px; }
   .frz { display:block; margin-bottom:14px; }
+  .dateline { text-align:center; font-size:34px; letter-spacing:3px; border-bottom:1px solid #000; padding-bottom:12px; margin-bottom:6px; }
   .date { font-size:62px; margin-top:30px; text-align:center; }
   .clock { font-size:340px; font-weight:bold; text-align:center; letter-spacing:4px; }
   .phase { font-size:46px; text-align:center; line-height:1.6; margin-top:160px; }
-  .city { border:3px solid #000; -webkit-box-shadow:7px 7px 0 #000; padding:40px 34px; margin-bottom:34px; }
+  .city { border-bottom:2px solid #000; padding:34px 8px; margin-bottom:6px; }
   .city .nm { font-size:56px; font-weight:bold; }
   .city .aqi { float:right; font-size:56px; font-weight:bold; }
   .city .wx { font-size:40px; margin-top:8px; }
@@ -34,10 +35,10 @@
   .tight td { padding:8px 6px; }
   td.im { width:300px; text-align:center; }
   td.im img { vertical-align:middle; }
-  .meal { margin-bottom:26px; }
-  .meal .mh { font-size:50px; font-weight:bold; border-bottom:4px solid #000; padding-bottom:8px; margin-bottom:12px; }
+  .meal { margin-bottom:26px; border-top:6px solid #000; padding-top:16px; }
+  .meal .mh { font-size:50px; font-weight:bold; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:12px; }
   .meal .mh .mt { float:right; font-size:42px; }
-  .dish { font-size:41px; line-height:1.55; }
+  .dish { font-size:41px; line-height:1.55; text-align:justify; }
   .daytotal { border:3px solid #000; -webkit-box-shadow:7px 7px 0 #000; padding:18px 24px; font-size:46px; font-weight:bold; text-align:center; }
   .diet td { text-align:center; font-size:40px; padding:12px 4px; }
   .diet tr.v td { font-size:52px; font-weight:bold; border-bottom:none; }
@@ -70,6 +71,7 @@
     <div>
     <img class="frz" src="img/frieze.png" width="944">
     <h1>今日天气 · AQI</h1>
+    <div class="dateline"></div>
     </div>
     <div class="city"><span class="nm">上海</span><span class="aqi">AQI 135</span>
       <div class="wx">多云 · 10~23°C · 轻度污染</div></div>
@@ -84,6 +86,7 @@
     <div>
     <img class="frz" src="img/frieze.png" width="944">
     <h1>体重趋势</h1>
+    <div class="dateline"></div>
     </div>
     <div class="row">最新 <span class="big">84.5</span> kg · 体脂 30.3%</div>
     <svg width="952" height="430" style="margin-top:20px;">
@@ -109,6 +112,7 @@
     <div>
     <img class="frz" src="img/frieze.png" width="944">
     <h1>今日训练 · B 下肢+核心</h1>
+    <div class="dateline"></div>
     </div>
     <table class="tight">
       <tr><td class="im"><img src="img/rdl.png" height="110"></td><td>壶铃罗马尼亚硬拉 8kg</td><td class="n">2 × 12</td></tr>
@@ -124,6 +128,7 @@
     <div>
     <img class="frz" src="img/frieze.png" width="944">
     <h1>今日推荐饮食</h1>
+    <div class="dateline"></div>
     </div>
     <div class="meal">
       <div class="mh">午餐<span class="mt">约 840 大卡</span></div>
@@ -186,6 +191,13 @@
     return gz + '年 · ' + (isLeap ? '闰' : '') + mNames[month-1] + '月' + dNames[day-1];
   }
   document.getElementById('lunarLine').innerHTML = lunarText();
+  (function(){
+    var now = new Date(new Date().getTime() + 8*3600*1000);
+    var wk = ['日','一','二','三','四','五','六'];
+    var s = now.getUTCFullYear() + '年' + (now.getUTCMonth()+1) + '月' + now.getUTCDate() + '日 星期' + wk[now.getUTCDay()] + ' · 上海';
+    var ds = document.getElementsByClassName('dateline');
+    for (var i=0;i<ds.length;i++) ds[i].innerHTML = s;
+  })();
   tick(); setInterval(tick, 20000);
   var slides = document.getElementsByClassName('slide');
   var cur = 0;
